@@ -1,4 +1,4 @@
-@page
+@page "{id:int?}"
 @model Voicila_Cristian_Lab2.Pages.Categories.IndexModel
 @{
     ViewData["Title"] = "Categories";
@@ -13,9 +13,10 @@
         <tbody>
             @foreach (var item in Model.Items)
             {
-                <tr>
+                <tr class="@(item.ID == Model.Selected?.ID ? "table-success" : null)">
                     <td>@(item.CategoryName)</td>
                     <td>
+                        <a asp-page="./Index" asp-route-id="@item.ID">Select</a> |
                         <a asp-page="./Edit" asp-route-id="@item.ID">Edit</a> |
                         <a asp-page="./Details" asp-route-id="@item.ID">Details</a> |
                         <a asp-page="./Delete" asp-route-id="@item.ID">Delete</a>
@@ -25,3 +26,9 @@
         </tbody>
     </table>
 </div>
+
+@if (Model.Selected is not null)
+{
+    <h2>Books for @Model.Selected.CategoryName</h2>
+    <partial name="_RelatedBooks" model="Model.Books" />
+}

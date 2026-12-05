@@ -4,6 +4,8 @@ using Voicila_Cristian_Lab2.Data;
 var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddRazorPages(options =>
 {
+    options.Conventions.AddPageRoute("/Categories/Index", "Views/Categories/Index/{id:int?}");
+    options.Conventions.AddPageRoute("/Publishers/Index", "PublisherPages/Index/{id:int?}");
     options.Conventions.AddPageRoute("/Books/Index", "");
     options.Conventions.AddPageRoute("/Books/Index", "/BookPages");
 });
