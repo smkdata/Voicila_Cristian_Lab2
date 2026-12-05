@@ -1,0 +1,9 @@
+@model IEnumerable<Voicila_Cristian_Lab2.Models.BookCategory>
+@if (Model.Any())
+{
+    @string.Join(", ", Model.Select(link => link.Category.CategoryName).OrderBy(name => name))
+}
+else
+{
+    <text>None</text>
+}

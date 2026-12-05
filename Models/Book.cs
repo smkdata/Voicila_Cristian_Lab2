@@ -1,4 +1,4 @@
-﻿using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 
 namespace Voicila_Cristian_Lab2.Models
@@ -18,5 +18,8 @@ namespace Voicila_Cristian_Lab2.Models
         [Display(Name = "Publisher")]
         public int? PublisherID { get; set; }
         public Publisher? Publisher { get; set; }
+
+        [Microsoft.AspNetCore.Mvc.ModelBinding.BindNever]
+        public ICollection<BookCategory> BookCategories { get; set; } = new List<BookCategory>();
     }
 }

@@ -23,101 +23,171 @@ namespace Voicila_Cristian_Lab2.Migrations
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
             modelBuilder.Entity("Voicila_Cristian_Lab2.Models.Authors", b =>
-            {
-                b.Property<int>("ID")
-                    .ValueGeneratedOnAdd()
-                    .HasColumnType("int");
+                {
+                    b.Property<int>("ID")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
 
-                SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("ID"));
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("ID"));
 
-                b.Property<string>("FirstName")
-                    .HasColumnType("nvarchar(max)");
+                    b.Property<string>("FirstName")
+                        .HasColumnType("nvarchar(max)");
 
-                b.Property<string>("LastName")
-                    .IsRequired()
-                    .HasColumnType("nvarchar(max)");
+                    b.Property<string>("LastName")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
 
-                b.HasKey("ID");
+                    b.HasKey("ID");
 
-                b.ToTable("Authors");
-            });
+                    b.ToTable("Authors");
+                });
 
             modelBuilder.Entity("Voicila_Cristian_Lab2.Models.Book", b =>
-            {
-                b.Property<int>("ID")
-                    .ValueGeneratedOnAdd()
-                    .HasColumnType("int");
+                {
+                    b.Property<int>("ID")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
 
-                SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("ID"));
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("ID"));
 
-                b.Property<int?>("AuthorID")
-                    .HasColumnType("int");
+                    b.Property<int?>("AuthorID")
+                        .HasColumnType("int");
 
-                b.Property<decimal>("Price")
-                    .HasColumnType("decimal(6, 2)");
+                    b.Property<decimal>("Price")
+                        .HasColumnType("decimal(6, 2)");
 
-                b.Property<int?>("PublisherID")
-                    .HasColumnType("int");
+                    b.Property<int?>("PublisherID")
+                        .HasColumnType("int");
 
-                b.Property<DateTime>("PublishingDate")
-                    .HasColumnType("datetime2");
+                    b.Property<DateTime>("PublishingDate")
+                        .HasColumnType("datetime2");
 
-                b.Property<string>("Title")
-                    .IsRequired()
-                    .HasColumnType("nvarchar(max)");
+                    b.Property<string>("Title")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
 
-                b.HasKey("ID");
+                    b.HasKey("ID");
 
-                b.HasIndex("AuthorID");
+                    b.HasIndex("AuthorID");
 
-                b.HasIndex("PublisherID");
+                    b.HasIndex("PublisherID");
 
-                b.ToTable("Book");
-            });
+                    b.ToTable("Book");
+                });
+
+            modelBuilder.Entity("Voicila_Cristian_Lab2.Models.BookCategory", b =>
+                {
+                    b.Property<int>("ID")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("ID"));
+
+                    b.Property<int>("BookID")
+                        .HasColumnType("int");
+
+                    b.Property<int>("CategoryID")
+                        .HasColumnType("int");
+
+                    b.HasKey("ID");
+
+                    b.HasIndex("CategoryID");
+
+                    b.HasIndex("BookID", "CategoryID")
+                        .IsUnique();
+
+                    b.ToTable("BookCategory");
+                });
+
+            modelBuilder.Entity("Voicila_Cristian_Lab2.Models.Category", b =>
+                {
+                    b.Property<int>("ID")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("ID"));
+
+                    b.Property<string>("CategoryName")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("ID");
+
+                    b.ToTable("Category");
+                });
 
             modelBuilder.Entity("Voicila_Cristian_Lab2.Models.Publisher", b =>
-            {
-                b.Property<int>("ID")
-                    .ValueGeneratedOnAdd()
-                    .HasColumnType("int");
+                {
+                    b.Property<int>("ID")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
 
-                SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("ID"));
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("ID"));
 
-                b.Property<string>("PublisherName")
-                    .IsRequired()
-                    .HasColumnType("nvarchar(max)");
+                    b.Property<string>("PublisherName")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
 
-                b.HasKey("ID");
+                    b.HasKey("ID");
 
-                b.ToTable("Publisher");
-            });
+                    b.ToTable("Publisher");
+                });
 
             modelBuilder.Entity("Voicila_Cristian_Lab2.Models.Book", b =>
-            {
-                b.HasOne("Voicila_Cristian_Lab2.Models.Authors", "Author")
-                    .WithMany("Books")
-                    .HasForeignKey("AuthorID")
-                    .OnDelete(DeleteBehavior.SetNull);
+                {
+                    b.HasOne("Voicila_Cristian_Lab2.Models.Authors", "Author")
+                        .WithMany("Books")
+                        .HasForeignKey("AuthorID")
+                        .OnDelete(DeleteBehavior.SetNull);
 
-                b.HasOne("Voicila_Cristian_Lab2.Models.Publisher", "Publisher")
-                    .WithMany("Books")
-                    .HasForeignKey("PublisherID")
-                    .OnDelete(DeleteBehavior.SetNull);
+                    b.HasOne("Voicila_Cristian_Lab2.Models.Publisher", "Publisher")
+                        .WithMany("Books")
+                        .HasForeignKey("PublisherID")
+                        .OnDelete(DeleteBehavior.SetNull);
 
-                b.Navigation("Author");
+                    b.Navigation("Author");
 
-                b.Navigation("Publisher");
-            });
+                    b.Navigation("Publisher");
+                });
+
+            modelBuilder.Entity("Voicila_Cristian_Lab2.Models.BookCategory", b =>
+                {
+                    b.HasOne("Voicila_Cristian_Lab2.Models.Book", "Book")
+                        .WithMany("BookCategories")
+                        .HasForeignKey("BookID")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("Voicila_Cristian_Lab2.Models.Category", "Category")
+                        .WithMany("BookCategories")
+                        .HasForeignKey("CategoryID")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Book");
+
+                    b.Navigation("Category");
+                });
 
             modelBuilder.Entity("Voicila_Cristian_Lab2.Models.Authors", b =>
-            {
-                b.Navigation("Books");
-            });
+                {
+                    b.Navigation("Books");
+                });
+
+            modelBuilder.Entity("Voicila_Cristian_Lab2.Models.Book", b =>
+                {
+                    b.Navigation("BookCategories");
+                });
+
+            modelBuilder.Entity("Voicila_Cristian_Lab2.Models.Category", b =>
+                {
+                    b.Navigation("BookCategories");
+                });
 
             modelBuilder.Entity("Voicila_Cristian_Lab2.Models.Publisher", b =>
-            {
-                b.Navigation("Books");
-            });
+                {
+                    b.Navigation("Books");
+                });
 #pragma warning restore 612, 618
         }
     }

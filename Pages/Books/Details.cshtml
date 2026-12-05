@@ -18,6 +18,8 @@
     <dd class="col-sm-9">@(item.PublishingDate.ToString("d"))</dd>
     <dt class="col-sm-3">Publisher</dt>
     <dd class="col-sm-9">@(item.Publisher?.PublisherName ?? "—")</dd>
+    <dt class="col-sm-3">Categories</dt>
+    <dd class="col-sm-9"><partial name="_CategoryNames" model="item.BookCategories" /></dd>
 </dl>
 <a asp-page="./Edit" asp-route-id="@item.ID" class="btn btn-primary">Edit</a>
 <a asp-page="./Index" class="btn btn-link">Back to list</a>

@@ -1,0 +1,18 @@
+@page
+@model Voicila_Cristian_Lab2.Pages.Categories.DeleteModel
+@{
+    ViewData["Title"] = "Delete category";
+}
+<h1>Delete category</h1>
+@{
+    var item = Model.Item;
+}
+<dl class="row">
+    <dt class="col-sm-3">Category Name</dt>
+    <dd class="col-sm-9">@(item.CategoryName)</dd>
+</dl>
+<form method="post" asp-route-id="@item.ID">
+    <p>Delete this category? Its assignments will be removed from linked books.</p>
+    <button type="submit" class="btn btn-danger">Delete</button>
+    <a asp-page="./Index" class="btn btn-link">Cancel</a>
+</form>

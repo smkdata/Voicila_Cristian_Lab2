@@ -15,6 +15,7 @@ public class DetailsModel(Voicila_Cristian_Lab2Context context) : PageModel
     public async Task<IActionResult> OnGetAsync(int id)
     {
         var item = await context.Book.AsNoTracking().Include(item => item.Author).Include(item => item.Publisher)
+            .Include(item => item.BookCategories).ThenInclude(link => link.Category)
             .SingleOrDefaultAsync(item => item.ID == id);
         if (item is null)
         {

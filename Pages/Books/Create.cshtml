@@ -35,6 +35,8 @@
         </select>
         <span asp-validation-for="Item.PublisherID" class="text-danger"></span>
     </div>
+    <partial name="_CategoryCheckboxes" model="Model.CategoryOptions" />
+    <span asp-validation-for="SelectedCategories" class="text-danger d-block mb-2"></span>
     <button type="submit" class="btn btn-primary">Create</button>
     <a asp-page="./Index" class="btn btn-link">Back to list</a>
 </form>

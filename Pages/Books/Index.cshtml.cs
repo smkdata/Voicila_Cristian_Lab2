@@ -19,12 +19,12 @@ public class IndexModel(Voicila_Cristian_Lab2Context context) : PageModel
         AuthorOptions = new SelectList(await context.Authors.AsNoTracking()
             .OrderBy(author => author.LastName).ThenBy(author => author.FirstName).ToListAsync(),
             "ID", "FullName");
-        var query = context.Book.AsNoTracking().Include(item => item.Author).Include(item => item.Publisher);
+        var query = context.Book.AsNoTracking().Include(item => item.Author).Include(item => item.Publisher)
+            .Include(item => item.BookCategories).ThenInclude(link => link.Category)
+            .AsQueryable();
         if (AuthorID.HasValue)
         {
-            Items = await query.Where(item => item.AuthorID == AuthorID)
-                .OrderBy(item => item.Title).ThenBy(item => item.ID).ToListAsync();
-            return;
+            query = query.Where(item => item.AuthorID == AuthorID);
         }
 
         Items = await query.OrderBy(item => item.Title).ThenBy(item => item.ID).ToListAsync();

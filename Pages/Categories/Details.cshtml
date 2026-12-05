@@ -1,0 +1,15 @@
+@page
+@model Voicila_Cristian_Lab2.Pages.Categories.DetailsModel
+@{
+    ViewData["Title"] = "View category";
+}
+<h1>View category</h1>
+@{
+    var item = Model.Item;
+}
+<dl class="row">
+    <dt class="col-sm-3">Category Name</dt>
+    <dd class="col-sm-9">@(item.CategoryName)</dd>
+</dl>
+<a asp-page="./Edit" asp-route-id="@item.ID" class="btn btn-primary">Edit</a>
+<a asp-page="./Index" class="btn btn-link">Back to list</a>
