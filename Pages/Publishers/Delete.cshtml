@@ -1,0 +1,18 @@
+﻿@page
+@model Voicila_Cristian_Lab2.Pages.Publishers.DeleteModel
+@{
+    ViewData["Title"] = "Delete publisher";
+}
+<h1>Delete publisher</h1>
+@{
+    var item = Model.Item;
+}
+<dl class="row">
+    <dt class="col-sm-3">Publisher Name</dt>
+    <dd class="col-sm-9">@(item.PublisherName)</dd>
+</dl>
+<form method="post" asp-route-id="@item.ID">
+    <p>Delete this publisher? Linked books will be kept.</p>
+    <button type="submit" class="btn btn-danger">Delete</button>
+    <a asp-page="./Index" class="btn btn-link">Cancel</a>
+</form>

@@ -1,0 +1,43 @@
+@page
+@model Voicila_Cristian_Lab2.Pages.Books.CreateModel
+@{
+    ViewData["Title"] = "Create book";
+}
+<h1>Create book</h1>
+<form method="post">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+    <div class="mb-3">
+        <label asp-for="Item.Title" class="form-label"></label>
+        <input asp-for="Item.Title" class="form-control" />
+        <span asp-validation-for="Item.Title" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Item.Price" class="form-label"></label>
+        <input asp-for="Item.Price" class="form-control" type="number" step="0.01" />
+        <span asp-validation-for="Item.Price" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Item.PublishingDate" class="form-label"></label>
+        <input asp-for="Item.PublishingDate" class="form-control" />
+        <span asp-validation-for="Item.PublishingDate" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Item.AuthorID" class="form-label"></label>
+        <select asp-for="Item.AuthorID" asp-items="Model.AuthorOptions" class="form-select">
+            <option value="">Choose an author</option>
+        </select>
+        <span asp-validation-for="Item.AuthorID" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Item.PublisherID" class="form-label"></label>
+        <select asp-for="Item.PublisherID" asp-items="Model.PublisherOptions" class="form-select">
+            <option value="">Choose a publisher</option>
+        </select>
+        <span asp-validation-for="Item.PublisherID" class="text-danger"></span>
+    </div>
+    <button type="submit" class="btn btn-primary">Create</button>
+    <a asp-page="./Index" class="btn btn-link">Back to list</a>
+</form>
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

@@ -1,0 +1,13 @@
+﻿@page
+@model Voicila_Cristian_Lab2.Pages.Authors.DetailsModel
+@{ ViewData["Title"] = "View author"; }
+<h1>View author</h1>
+@{ var item = Model.Item; }
+<dl class="row">
+    <dt class="col-sm-3">First Name</dt>
+    <dd class="col-sm-9">@(item.FirstName)</dd>
+    <dt class="col-sm-3">Last Name</dt>
+    <dd class="col-sm-9">@(item.LastName)</dd>
+</dl>
+<a asp-page="./Edit" asp-route-id="@item.ID" class="btn btn-primary">Edit</a>
+<a asp-page="./Index" class="btn btn-link">Back to list</a>

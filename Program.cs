@@ -1,0 +1,28 @@
+using Microsoft.EntityFrameworkCore;
+using Voicila_Cristian_Lab2.Data;
+
+var builder = WebApplication.CreateBuilder(args);
+builder.Services.AddRazorPages(options =>
+    options.Conventions.AddPageRoute("/Books/Index", "/BookPages"));
+builder.Services.AddDbContext<Voicila_Cristian_Lab2Context>(options =>
+    options.UseSqlServer(builder.Configuration.GetConnectionString("LabDatabase")));
+
+var app = builder.Build();
+if (!app.Environment.IsDevelopment())
+{
+    app.UseExceptionHandler("/Error");
+}
+
+if (args.Contains("--migrate"))
+{
+    using var scope = app.Services.CreateScope();
+    await scope.ServiceProvider.GetRequiredService<Voicila_Cristian_Lab2Context>().Database.MigrateAsync();
+    return;
+}
+
+app.UseRouting();
+app.UseAuthorization();
+app.MapStaticAssets();
+app.MapRazorPages().WithStaticAssets();
+app.Run();
+

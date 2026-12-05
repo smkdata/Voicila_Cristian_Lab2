@@ -1,0 +1,19 @@
+﻿@page
+@model Voicila_Cristian_Lab2.Pages.Publishers.CreateModel
+@{
+    ViewData["Title"] = "Create publisher";
+}
+<h1>Create publisher</h1>
+<form method="post">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+    <div class="mb-3">
+        <label asp-for="Item.PublisherName" class="form-label"></label>
+        <input asp-for="Item.PublisherName" class="form-control" />
+        <span asp-validation-for="Item.PublisherName" class="text-danger"></span>
+    </div>
+    <button type="submit" class="btn btn-primary">Create</button>
+    <a asp-page="./Index" class="btn btn-link">Back to list</a>
+</form>
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

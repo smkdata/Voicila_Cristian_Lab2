@@ -1,0 +1,8 @@
+ARM CPU :
+1. Install .net core https://dotnet.microsoft.com/en-us/download/dotnet/10.0 : X64
+	 https://dotnet.microsoft.com/en-us/download/dotnet/thank-you/sdk-10.0.403-windows-x64-installer
+2. to migrate and create db from powershell :
+     $env:PATH = "C:\Program Files\dotnet\x64;" + $env:PATH
+    dotnet ef database update --context ["Your database contexxt"] --runtime win-x64 --verbose
+    dotnet ef migrations add MigrationName --runtime win-x64
+    dotnet ef database update --runtime win-x64

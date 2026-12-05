@@ -1,0 +1,26 @@
+@page
+@model Voicila_Cristian_Lab2.Pages.Books.DeleteModel
+@{
+    ViewData["Title"] = "Delete book";
+}
+<h1>Delete book</h1>
+@{
+    var item = Model.Item;
+}
+<dl class="row">
+    <dt class="col-sm-3">Book Title</dt>
+    <dd class="col-sm-9">@(item.Title)</dd>
+    <dt class="col-sm-3">Author</dt>
+    <dd class="col-sm-9">@(item.Author?.FullName ?? "—")</dd>
+    <dt class="col-sm-3">Price</dt>
+    <dd class="col-sm-9">@(item.Price.ToString("0.00"))</dd>
+    <dt class="col-sm-3">Publishing Date</dt>
+    <dd class="col-sm-9">@(item.PublishingDate.ToString("d"))</dd>
+    <dt class="col-sm-3">Publisher</dt>
+    <dd class="col-sm-9">@(item.Publisher?.PublisherName ?? "—")</dd>
+</dl>
+<form method="post" asp-route-id="@item.ID">
+    <p>Delete this book?</p>
+    <button type="submit" class="btn btn-danger">Delete</button>
+    <a asp-page="./Index" class="btn btn-link">Cancel</a>
+</form>

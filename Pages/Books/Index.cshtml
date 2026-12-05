@@ -1,0 +1,40 @@
+@page
+@model Voicila_Cristian_Lab2.Pages.Books.IndexModel
+@{
+    ViewData["Title"] = "Books";
+}
+<h1>Books</h1>
+<p><a asp-page="./Create" class="btn btn-primary">Create new</a></p>
+<form method="get" class="mb-3">
+    <label asp-for="AuthorID" class="form-label">Author</label>
+    <div class="d-flex gap-2">
+        <select asp-for="AuthorID" asp-items="Model.AuthorOptions" class="form-select w-auto">
+            <option value="">All authors</option>
+        </select>
+        <button type="submit" class="btn btn-outline-primary">Filter</button>
+    </div>
+</form>
+<div class="table-responsive">
+    <table class="table">
+        <thead>
+            <tr><th scope="col">Book Title</th><th scope="col">Author</th><th scope="col">Price</th><th scope="col">Publishing Date</th><th scope="col">Publisher</th><th scope="col">Actions</th></tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model.Items)
+            {
+                <tr>
+                    <td>@(item.Title)</td>
+                    <td>@(item.Author?.FullName ?? "—")</td>
+                    <td>@(item.Price.ToString("0.00"))</td>
+                    <td>@(item.PublishingDate.ToString("d"))</td>
+                    <td>@(item.Publisher?.PublisherName ?? "—")</td>
+                    <td>
+                        <a asp-page="./Edit" asp-route-id="@item.ID">Edit</a> |
+                        <a asp-page="./Details" asp-route-id="@item.ID">Details</a> |
+                        <a asp-page="./Delete" asp-route-id="@item.ID">Delete</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
